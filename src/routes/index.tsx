@@ -10,7 +10,7 @@ const site = {
   hero: {
     eyebrow: 'A practical Web3 career hub',
     headline: 'Find your place in Web3',
-    body: 'Learn how the space works, build skills that matter, and discover roles, projects and people worth knowing — all in one place.',
+    body: 'Learn how the space works, build skills that matter, and discover roles, projects and people worth knowing, all in one place.',
     note: 'For curious beginners, active builders and teams looking for Web3 talent.',
   },
   focus: [
@@ -68,7 +68,7 @@ const site = {
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: `${site.name} — Find your place in Web3` },
+      { title: `${site.name}: Find your place in Web3` },
       { name: 'description', content: site.hero.body },
       { property: 'og:title', content: site.hero.headline },
       { property: 'og:description', content: site.hero.body },
