@@ -8,12 +8,14 @@ import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { cloudflare } from '@cloudflare/vite-plugin'
 
+const isRender = process.env.RENDER === 'true'
+
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
-    whop({ disableTanstackDevtools: true }),
+    ...(isRender ? [] : [whop({ disableTanstackDevtools: true })]),
     devtools(),
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    ...(isRender ? [] : [cloudflare({ viteEnvironment: { name: 'ssr' } })]),
     tailwindcss(),
     tanstackStart(),
     viteReact(),
