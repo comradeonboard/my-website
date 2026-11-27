@@ -12,6 +12,9 @@ const isRender = process.env.RENDER === 'true'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  preview: {
+    allowedHosts: ['web3-opportunity-hub.onrender.com'],
+  },
   plugins: [
     ...(isRender ? [] : [whop({ disableTanstackDevtools: true })]),
     devtools(),
